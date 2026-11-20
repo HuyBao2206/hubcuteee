@@ -2,9 +2,33 @@
 import { $, h, svg, trapFocus, env } from './utils.js';
 import { ICONS } from './icons.js';
 
-export function initGallery(items, scroll) {
+export function initGallery(items) {
   const grid = $('#gallery-grid');
   if (!grid || !items?.length) return;
+  const prevPage = $('#album-prev');
+  const nextPage = $('#album-next');
+  const position = $('#gallery-position');
+  const controls = $('.gallery__controls');
+  const frames = [...grid.children];
+  const update = () => {
+    const end = grid.scrollWidth - grid.clientWidth;
+    const left = grid.getBoundingClientRect().left;
+    const first = frames.findIndex(frame => frame.getBoundingClientRect().right > left + 4);
+    prevPage.disabled = grid.scrollLeft <= 2;
+    nextPage.disabled = grid.scrollLeft >= end - 2;
+    controls.hidden = end < 2;
+    position.textContent = `${String(first + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+  };
+  function step(direction) {
+    const distance = frames[1] ? frames[1].offsetLeft - frames[0].offsetLeft : grid.clientWidth;
+    grid.scrollBy({ left: direction * distance, behavior: env.reducedMotion ? 'instant' : 'smooth' });
+  }
+  prevPage.addEventListener('click', () => step(-1));
+  nextPage.addEventListener('click', () => step(1));
+  grid.addEventListener('scroll', update, { passive: true });
+  new ResizeObserver(update).observe(grid);
+  update();
+
   let index = 0, box = null, release = null, imgEl, countEl, capEl;
 
   const preload = (i) => { const it = items[(i + items.length) % items.length]; if (it) { const im = new Image(); im.src = it.src; } };
@@ -41,7 +65,6 @@ export function initGallery(items, scroll) {
     document.body.append(box);
     document.documentElement.style.overflow = 'hidden';
     document.documentElement.classList.add('is-modal');
-    scroll?.stop();
     close.addEventListener('click', shut);
     prev.addEventListener('click', () => show(index - 1, -1));
     next.addEventListener('click', () => show(index + 1, 1));
@@ -73,7 +96,6 @@ export function initGallery(items, scroll) {
     setTimeout(() => b.remove(), env.reducedMotion ? 0 : 400);
     document.documentElement.style.overflow = '';
     document.documentElement.classList.remove('is-modal');
-    scroll?.start();
     release?.();
   }
 

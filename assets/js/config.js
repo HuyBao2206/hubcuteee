@@ -1,7 +1,7 @@
 /* =====================================================================
  *  CONFIG — NGUỒN DỮ LIỆU DUY NHẤT CỦA TRANG
  *  ---------------------------------------------------------------------
- *  Mọi chữ, link, ảnh, số điện thoại… đều nằm ở file này.
+ *  Mọi chữ, link, ảnh… đều nằm ở file này.
  *  Sửa trực tiếp trên GitHub (bấm biểu tượng ✏️), Commit là xong.
  *
  *  Quy ước:
@@ -13,7 +13,7 @@
 
 export const CONFIG = {
   site: {
-    url: "https://USERNAME.github.io/", // TODO: đổi theo repo thật (nhớ đổi cả các thẻ meta trong index.html — xem README)
+    url: "https://huybao2206.github.io/hubcuteee/",
     title: "Bảo Huy (HUB)",
     description: "Bio của Bảo Huy (HUB) — Freelancer. Biến những nơi ta hằng mong ước thành những con đường ta đã từng đi qua.",
   },
@@ -39,12 +39,12 @@ export const CONFIG = {
   // alt: mô tả ảnh (cho người dùng trình đọc màn hình) · caption: chú thích hiện khi hover/xem lớn.
   // width/height = kích thước thật của ảnh → khung giữ đúng tỉ lệ, không cắt người trong ảnh.
   gallery: [
-    { src: "assets/images/photos/web/1.webp", alt: "Khoảnh khắc 1", caption: "", width: 1200, height: 1600 },
-    { src: "assets/images/photos/web/2.webp", alt: "Khoảnh khắc 2", caption: "", width: 1200, height: 1600 },
-    { src: "assets/images/photos/web/3.webp", alt: "Khoảnh khắc 3", caption: "", width: 1200, height: 1600 },
-    { src: "assets/images/photos/web/4.webp", alt: "Khoảnh khắc 4", caption: "", width: 1178, height: 1600 },
-    { src: "assets/images/photos/web/5.webp", alt: "Khoảnh khắc 5", caption: "", width: 900, height: 1600 },
-    { src: "assets/images/photos/web/6.webp", alt: "Khoảnh khắc 6", caption: "", width: 1200, height: 1600 },
+    { src: "assets/images/photos/web/1.webp", alt: "Huy ngồi trên bãi đá trước mặt biển", caption: "Chiều trên bãi đá", width: 1200, height: 1600 },
+    { src: "assets/images/photos/web/2.webp", alt: "Huy tựa lan can, phía sau là vịnh biển", caption: "Gió ngoài khơi", width: 1200, height: 1600 },
+    { src: "assets/images/photos/web/3.webp", alt: "Huy đứng trước cửa kính tiệm bánh", caption: "Ghé tiệm bánh", width: 1200, height: 1600 },
+    { src: "assets/images/photos/web/4.webp", alt: "Huy bên những biển chỉ đường nhiều màu", caption: "Một góc phố", width: 1178, height: 1600 },
+    { src: "assets/images/photos/web/5.webp", alt: "Huy ngồi dưới mái ngói, sau lưng là chiếc nón", caption: "Dưới mái ngói", width: 900, height: 1600 },
+    { src: "assets/images/photos/web/6.webp", alt: "Huy đứng cạnh lan can gỗ bên dòng nước", caption: "Bên bến nước", width: 1200, height: 1600 },
   ],
 
   favorites: {
@@ -170,75 +170,6 @@ export const CONFIG = {
         chapters: ["Bí ẩn lịch sử", "Bí ẩn khoa học", "Bí ẩn đại dương", "Bí ẩn không gian"],
       },
     ],
-  },
-
-  services: {
-    dragonBoat: {
-      title: "Thuyền Rồng Sông Hương",
-      tagline: "Một chiều thong thả trên dòng Hương — hóng gió, ngắm cảnh và chill theo sự thơ mộng của sứ Huế.",
-      // Mở rộng từ danh sách chữ thành { title, desc, icon }. icon: "cruise" | "dinner" | "party" | "cahue"
-      items: [
-        { title: "Dạo chơi trên sông Hương", icon: "cruise",
-          desc: "Thả mình trôi theo dòng Hương êm đềm, ngắm hai bờ xanh mướt và hoàng hôn xứ Huế dịu dàng." },
-        { title: "Ăn tối trên thuyền", icon: "dinner",
-          desc: "Một bữa tối ấm cúng bồng bềnh trên sông, có gió mát, cảnh đẹp và tuyệt vời hơn khi có cả người thân, người thương ngồi cạnh." },
-        { title: "Tổ chức tiệc gia đình / hội nhóm", icon: "party",
-          desc: "Sinh nhật, họp lớp hay tiệc công ty — cùng nhau tạo nên một kỷ niệm thật khác giữa lòng sông Hương." },
-        { title: "Nghe ca Huế trên sông Hương", icon: "cahue",
-          desc: "Lắng nghe những làn điệu ca Huế ngọt ngào vang lên giữa đêm sông nước — nét đẹp rất riêng của cố đô." },
-      ],
-      // Thông tin thêm — "..." sẽ hiện "Đang cập nhật". Không bịa số liệu.
-      details: [
-        { label: "Giá tham khảo", value: "chỉ từ 100k/người" },
-        { label: "Ngày hoạt động", value: "Mọi ngày trong tuần" },
-        { label: "Sức chứa",      value: "1-35" },
-      ],
-      contactName: "Lê Thị Na",
-      phone: "0796575233",
-      zalo: "0796575233",
-      // Ảnh thuyền thật (tuỳ chọn): { src: "assets/images/services/dragon-boat/01.webp", alt: "..." }
-      photos: [],
-    },
-    order: {
-      title: "Order Hàng Trung Quốc Nội Địa",
-      description: "Dịch vụ mua hộ hàng chất lượng, độc đáo từ các sàn thương mại điện tử Trung Quốc. Bạn chỉ cần gửi link hoặc ảnh sản phẩm.",
-      platforms: ["Taobao", "Tmall", "1688", "Pinduoduo", "JD.com"],
-      // icon: "fashion" | "beauty" | "home" | "tech" | "collect" | "search"
-      categories: [
-        { title: "Thời trang & phụ kiện", icon: "fashion" },
-        { title: "Mỹ phẩm & làm đẹp", icon: "beauty" },
-        { title: "Decor & gia dụng", icon: "home" },
-        { title: "Công nghệ & phụ kiện", icon: "tech" },
-        { title: "Đồ sưu tầm, blind box, văn phòng phẩm", icon: "collect" },
-        { title: "Tìm hàng theo yêu cầu", icon: "search" },
-      ],
-      // Đây là QUY TRÌNH MẶC ĐỊNH — chủ dịch vụ xác nhận/chỉnh lại cho đúng thực tế. // TODO
-      steps: [
-        "Gửi link hoặc ảnh sản phẩm",
-        "Nhận báo giá trọn gói",
-        "Xác nhận & đặt cọc",
-        "Mua hàng, vận chuyển về Việt Nam, cập nhật tiến độ",
-        "Nhận hàng & thanh toán phần còn lại",
-      ],
-      // Viết trung tính, KHÔNG cam kết cụ thể. Chủ dịch vụ tự chỉnh. // TODO
-      whys: [
-        { title: "Tư vấn tận tâm", desc: "Trao đổi rõ ràng để bạn chọn đúng món mình cần." },
-        { title: "Báo giá trước khi mua", desc: "Bạn biết chi phí trọn gói trước khi quyết định đặt." },
-        { title: "Cập nhật tiến độ", desc: "Thông tin đơn hàng được báo lại trong suốt quá trình." },
-        { title: "Tìm hàng theo yêu cầu", desc: "Hỗ trợ săn những món độc đáo, khó tìm trên nhiều sàn." },
-      ],
-      faq: [
-        { q: "Bao lâu thì nhận được hàng?", a: "..." },        // TODO
-        { q: "Phí dịch vụ tính thế nào?", a: "..." },          // TODO
-        { q: "Có kiểm hàng trước khi giao không?", a: "..." }, // TODO
-        { q: "Hàng lỗi/sai mẫu xử lý ra sao?", a: "..." },     // TODO
-      ],
-      contactName: "Gem Order China",
-      // Shop liên hệ qua mạng xã hội (không dùng số điện thoại / Zalo) → hiện nút "Liên hệ ngay" tới Facebook & TikTok.
-      // Nếu sau này có SĐT thì thêm phone: "...", zalo: "..." — trang sẽ tự đổi sang kiểu Gọi / Nhắn Zalo.
-      facebook: "https://www.facebook.com/profile.php?id=61586235605885",
-      tiktok: "https://www.tiktok.com/@g.e.e.m.order.china?_r=1&_t=ZS-9AuZP810M7w",
-    },
   },
 
   music: {

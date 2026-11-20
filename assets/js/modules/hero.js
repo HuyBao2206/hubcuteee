@@ -1,5 +1,5 @@
 /* Hero: chòm sao Cự Giải, thẻ cung lật, đếm ngược sinh nhật, copy email, parallax chuột, intro */
-import { $, $$, h, env, nfc, copyText } from './utils.js';
+import { $, h, env, copyText } from './utils.js';
 import { toast } from './toast.js';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -112,72 +112,17 @@ export function initEmailCopy() {
   });
 }
 
-/* ——— Parallax nhiều lớp theo chuột (desktop) ——— */
-function initParallax() {
-  if (!env.finePointer || env.reducedMotion || env.lowPower) return;
-  const hero = $('#gioi-thieu');
-  const layers = [...$$('[data-depth]', hero), $('.moon')].filter(Boolean).map((el) => ({ el, d: parseFloat(el.dataset.depth) || 0.2, x: 0, y: 0 }));
-  let tx = 0, ty = 0, raf = 0, active = true;
-  const loop = () => {
-    raf = 0;
-    let moving = false;
-    for (const l of layers) {
-      l.x += (tx * l.d - l.x) * 0.08; l.y += (ty * l.d - l.y) * 0.08;
-      l.el.style.translate = `${l.x.toFixed(2)}px ${l.y.toFixed(2)}px`;
-      if (Math.abs(tx * l.d - l.x) > 0.05) moving = true;
-    }
-    if (moving) raf = requestAnimationFrame(loop);
-  };
-  addEventListener('pointermove', (e) => {
-    if (!active || e.pointerType !== 'mouse') return;
-    tx = (e.clientX / innerWidth - 0.5) * -40;
-    ty = (e.clientY / innerHeight - 0.5) * -30;
-    if (!raf) raf = requestAnimationFrame(loop);
-  }, { passive: true });
-  new IntersectionObserver(([e]) => { active = e.isIntersecting; }).observe(hero);
-}
-
-/* ——— Intro sau preloader ——— */
-export function prepareHeroIntro(gsap, SplitText) {
-  const name = $('#hero-name');
-  name.textContent = nfc(name.textContent); // NFC trước khi tách chữ → dấu tiếng Việt không vỡ
-  if (!gsap || env.reducedMotion) return () => {};
-  let chars = [];
-  if (SplitText) {
-    const split = SplitText.create(name, { type: 'chars', charsClass: 'char', aria: 'auto' });
-    chars = split.chars;
-  }
-  const q = (k) => $(`[data-hero="${k}"]`);
-  const lines = $$('#constellation .c-line');
-  const stars = $$('#constellation .c-star');
-  gsap.set([q('hello'), q('meta'), q('countdown'), q('hint')], { autoAlpha: 0, y: 18 });
-  gsap.set($$('#hero-socials li'), { autoAlpha: 0, y: 20, scale: 0.9 });
-  gsap.set('.hero__avatar', { autoAlpha: 0, scale: 0.82 });
-  gsap.set('.badge-mono', { autoAlpha: 0, scale: 0.4, rotate: -20 });
-  if (chars.length) gsap.set(chars, { autoAlpha: 0, yPercent: 55, rotateX: -75, transformOrigin: '50% 100%' });
-  else gsap.set(name, { autoAlpha: 0, y: 30 });
-  gsap.set(lines, { strokeDashoffset: 1 });
-  gsap.set(stars, { autoAlpha: 0, scale: 0, transformOrigin: 'center', transformBox: 'fill-box' });
-
-  return () => {
-    const tl = gsap.timeline({ defaults: { ease: 'expo.out', duration: 1.2 } });
-    tl.to('.hero__avatar', { autoAlpha: 1, scale: 1, duration: 1.6 }, 0.1)
-      .to(q('hello'), { autoAlpha: 1, y: 0 }, 0.35)
-      .to(chars.length ? chars : name, { autoAlpha: 1, yPercent: 0, y: 0, rotateX: 0, stagger: 0.055, duration: 1.3 }, 0.45)
-      .to('.badge-mono', { autoAlpha: 1, scale: 1, rotate: 0, ease: 'back.out(2.2)', duration: .8 }, 0.9)
-      .to(q('meta'), { autoAlpha: 1, y: 0 }, 0.95)
-      .to(q('countdown'), { autoAlpha: 1, y: 0 }, 1.05)
-      .to($$('#hero-socials li'), { autoAlpha: 1, y: 0, scale: 1, stagger: 0.08, ease: 'back.out(1.8)', duration: .9 }, 1.1)
-      .to(q('hint'), { autoAlpha: 1, y: 0 }, 1.5)
-      .to(stars, { autoAlpha: 1, scale: 1, stagger: 0.12, ease: 'back.out(3)', duration: .6 }, 0.6)
-      .to(lines, { strokeDashoffset: 0, stagger: 0.22, ease: 'power2.inOut', duration: 1 }, 0.9);
-    return tl;
-  };
-}
-
 export function initHero(cfg) {
   buildConstellation($('#constellation'));
   initZodiac();
   initCountdown(cfg.profile);
-  initParallax();
+  const clock = $('#local-time');
+  const format = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  function updateClock() {
+    const now = new Date();
+    clock.dateTime = now.toISOString();
+    clock.textContent = format.format(now);
+  }
+  updateClock();
+  setInterval(updateClock, 60000);
 }

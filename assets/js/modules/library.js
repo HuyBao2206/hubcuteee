@@ -51,12 +51,10 @@ function coverEl(b) {
     b.status === 'soon' ? h('span', { class: 'cover__seal', 'aria-hidden': 'true', text: 'H' }) : null);
 }
 
-export function initLibrary(cfg, scroll) {
+export function initLibrary(cfg) {
   const root = $('#library');
   const books = cfg.library?.books || [];
   if (!root || !books.length) return;
-  const gsap = window.gsap, Flip = window.Flip;
-  if (gsap && Flip) gsap.registerPlugin(Flip);
 
   /* ——— Thống kê ——— */
   const count = (s) => books.filter((b) => b.status === s).length;
@@ -110,28 +108,20 @@ export function initLibrary(cfg, scroll) {
   const items = () => $$(is3D() ? '.spine' : '.cover-btn', root);
   const visible = () => items().filter((el) => !el.hidden);
 
-  /* ——— Lọc (GSAP Flip) ——— */
+  /* ——— Lọc theo chủ đề ——— */
   let theme = 'all';
   function applyFilter(next) {
     if (next === theme) return;
     theme = next;
     $$('.lib__chip', filters).forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.theme === theme)));
     const all = $$('.spine, .cover-btn', root);
-    const shown = items();
-    const state = gsap && Flip && !env.reducedMotion ? Flip.getState(shown, { props: 'opacity' }) : null;
     all.forEach((el) => {
       const b = books.find((x) => x.id === el.dataset.id);
       el.hidden = !(theme === 'all' || b.theme === theme);
     });
     empty.hidden = visible().length > 0;
-    if (state) {
-      Flip.from(state, {
-        duration: 0.7, ease: 'power3.inOut', absolute: true, stagger: 0.03, nested: true,
-        onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.85, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: 'power2.out' }),
-        onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.85, y: 20, duration: 0.35, ease: 'power2.in' }),
-      });
-    } else if (env.reducedMotion) {
-      visible().forEach((el) => el.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 250 }));
+    if (!env.reducedMotion) {
+      visible().forEach(el => el.animate?.([{ opacity: .5 }, { opacity: 1 }], { duration: 240 }));
     }
     $('.covers__track', covers).scrollTo({ left: 0 });
   }
@@ -153,7 +143,7 @@ export function initLibrary(cfg, scroll) {
   const modal = h('div', { class: 'bm-overlay', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'bm-title', 'data-lenis-prevent': '', hidden: true });
   document.body.append(modal);
   modal.addEventListener('click', (e) => { if (e.target === modal || e.target.classList.contains('bm-wrap')) closeBook(); });
-  let release = null, opening = false, picking = false;
+  let release = null, picking = false;
 
   function build(b) {
     const st = STATUS[b.status] || STATUS.soon;
@@ -193,13 +183,13 @@ export function initLibrary(cfg, scroll) {
   }
 
   async function openBook(b, origin) {
-    if (opening) return;
-    opening = true;
+    if (!modal.hidden) return;
     const { book, close } = build(b);
     modal.hidden = false;
+    release = trapFocus(modal, closeBook);
+    close.focus({ preventScroll: true });
     document.documentElement.style.overflow = 'hidden';
     document.documentElement.classList.add('is-modal');
-    scroll?.stop?.();
     const reduced = env.reducedMotion;
     if (reduced) {
       book.classList.add('is-open', 'is-instant');
@@ -221,24 +211,21 @@ export function initLibrary(cfg, scroll) {
       await new Promise((r) => setTimeout(r, 120));
       book.classList.add('is-open');
     }
-    release = trapFocus(modal, closeBook);
-    setTimeout(() => close.focus({ preventScroll: true }), reduced ? 0 : 400);
-    opening = false;
+
   }
 
   function closeBook() {
-    if (modal.hidden) return;
+    if (!release) return;
     const done = () => {
       modal.hidden = true;
       modal.replaceChildren();
       document.documentElement.style.overflow = '';
       document.documentElement.classList.remove('is-modal');
-      scroll?.start?.();
     };
     const r = release; release = null;
     const fade = modal.animate?.([{ opacity: 1 }, { opacity: 0 }], { duration: env.reducedMotion ? 150 : 320 });
     if (fade) fade.onfinish = done; else done();
-    r?.(); // trả focus về nút sách đã mở
+    r(); // trả focus về nút sách đã mở
   }
 
   root.addEventListener('click', (e) => {

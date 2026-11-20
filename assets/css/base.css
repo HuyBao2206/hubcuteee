@@ -52,65 +52,10 @@ main { position: relative; z-index: 2; }
 .section-head--wide { max-width: 880px; }
 .eyebrow { display: inline-flex; align-items: center; gap: .6rem; margin-bottom: 1rem; color: var(--gold); font-size: var(--fs-xs); font-weight: 500; letter-spacing: .22em; text-transform: uppercase; }
 .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; opacity: .7; }
-.eyebrow--lantern { color: var(--lantern); }
-.eyebrow--order { color: var(--order-soft); }
 .section-title { font-size: var(--fs-2xl); color: var(--pearl); }
 .section-title em { font-style: italic; color: var(--gold-soft); font-weight: 500; }
 .lead { margin-top: 1.1rem; max-width: 62ch; color: var(--silver); font-size: var(--fs-md); line-height: 1.7; }
 .sub-title { margin: clamp(2.5rem, 2rem + 2vw, 4rem) 0 1.25rem; font-size: var(--fs-xl); }
-/* Line-mask reveal (SplitText tạo .line-mask) */
-.split-line { padding-bottom: .08em; }
-
-/* ================= NỀN: SAO, TRĂNG, GRAIN ================= */
-.sky { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
-.moon { position: fixed; z-index: 0; top: clamp(-90px, -6vw, -40px); right: clamp(-120px, -8vw, -50px); width: clamp(240px, 30vw, 460px); aspect-ratio: 1; pointer-events: none; will-change: transform; }
-.moon__disc { width: 100%; height: 100%; border-radius: 50%;
-  background:
-    radial-gradient(circle at 36% 34%, rgba(255, 252, 240, .95) 0%, rgba(243, 233, 210, .85) 22%, rgba(214, 205, 190, .55) 46%, rgba(150, 160, 190, .12) 68%, transparent 72%);
-  box-shadow: 0 0 120px 30px rgba(237, 233, 227, .07);
-  opacity: .4;
-  -webkit-mask: radial-gradient(circle at 62% 40%, transparent 0 34%, #000 47%);
-          mask: radial-gradient(circle at 62% 40%, transparent 0 34%, #000 47%);
-}
-.grain { position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: .05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-
-/* Con đường hành trình xuyên trang */
-.journey { position: absolute; left: 0; top: 0; width: 100%; height: 100px; z-index: 1; pointer-events: none; overflow: visible; }
-.journey__path { fill: none; stroke: var(--gold); stroke-width: 1.2; stroke-linecap: round; opacity: .28; stroke-dasharray: 4 10; }
-.journey.is-drawable .journey__path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .35; }
-
-/* ================= CUSTOM CURSOR ================= */
-.cursor { display: none; }
-@media (hover: hover) and (pointer: fine) {
-  html.has-cursor .cursor { display: block; position: fixed; inset: 0 auto auto 0; z-index: 1001; pointer-events: none; }
-  html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor [role="tab"] { cursor: none; }
-  html.has-cursor input, html.has-cursor textarea { cursor: text; }
-  .cursor__dot, .cursor__ring { position: fixed; left: 0; top: 0; border-radius: 50%; will-change: transform; }
-  .cursor__dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--gold-soft); }
-  .cursor__ring { width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1px solid rgba(243, 221, 171, .55); transition: width .35s var(--ease-out), height .35s var(--ease-out), margin .35s var(--ease-out), background-color .35s, border-color .35s, opacity .3s; }
-  .cursor.is-hover .cursor__ring { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: rgba(232, 194, 122, .08); border-color: rgba(243, 221, 171, .3); }
-  .cursor.is-down .cursor__ring { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
-  .cursor.is-hidden { opacity: 0; }
-}
-
-/* ================= PRELOADER ================= */
-.preloader { display: none; }
-html.is-loading { overflow: hidden; }
-html.is-loading .preloader { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: radial-gradient(800px 600px at 50% 40%, var(--night-700), var(--night-900)); }
-.preloader__inner { display: grid; justify-items: center; gap: 1.4rem; padding: var(--gutter); text-align: center; }
-.preloader__mono { width: clamp(150px, 30vw, 220px); overflow: visible; filter: drop-shadow(0 0 18px rgba(232, 194, 122, .35)); }
-.preloader__mono path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pl-draw 1.6s var(--ease-in-out) forwards; }
-.preloader__mono path:nth-child(2) { animation-delay: .25s; }
-.preloader__mono path:nth-child(3) { animation-delay: .5s; }
-.preloader__moon { opacity: 0; animation: pl-fade .6s 1.4s var(--ease-out) forwards; }
-@keyframes pl-draw { to { stroke-dashoffset: 0; } }
-@keyframes pl-fade { to { opacity: 1; } }
-.preloader__count { font-family: var(--font-display); font-size: var(--fs-xl); font-variant-numeric: tabular-nums; color: var(--silver); letter-spacing: .05em; }
-.preloader__count small { font-size: .55em; margin-left: .1em; color: var(--silver-dim); }
-.preloader__actions { display: grid; justify-items: center; gap: .9rem; animation: pl-rise .8s var(--ease-out) both; }
-@keyframes pl-rise { from { opacity: 0; transform: translateY(14px); } }
-.preloader.is-ready .preloader__count { display: none; }
-
 /* ================= HEADER / DOCK ================= */
 .scroll-progress { position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 120; pointer-events: none; }
 .scroll-progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--gold-deep), var(--gold-soft)); transform-origin: 0 50%; transform: scaleX(0); box-shadow: 0 0 12px rgba(232, 194, 122, .6); }
@@ -174,6 +119,3 @@ html.is-loading .preloader { position: fixed; inset: 0; z-index: 200; display: g
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
   .marquee__track { animation: none; }
 }
-/* Mask theo dòng của SplitText: nới vùng cắt để dấu tiếng Việt (ẫ, ễ, ự…) không bị xén */
-.split-line-mask { padding-block: .16em; margin-block: -.16em; }
-@media (max-width: 767px) { .moon__disc { opacity: .26; } .quote__road { opacity: .55; } }
