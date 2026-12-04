@@ -100,11 +100,12 @@ function linkLabel(url) {
 }
 
 function artistCard(a) {
-  return h('article', { class: 'fcard fcard--artist' },
+  return h('article', { class: 'fcard fcard--artist', 'data-tilt': '5' },
     mediaWithFallback({ src: a.img, alt: `Chân dung ${a.name}`, name: a.name, className: 'fcard__media', width: 800, height: 1000 }),
     h('div', { class: 'fcard__body' },
       h('h4', { class: 'fcard__title', text: a.name }),
-      h('p', { class: 'fcard__sub', text: a.sub })));
+      h('p', { class: 'fcard__sub', text: a.sub })),
+    h('span', { class: 'glare', 'aria-hidden': 'true' }));
 }
 
 function musicCard(m) {

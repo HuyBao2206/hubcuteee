@@ -3,7 +3,7 @@ import { CONFIG } from './config.js';
 import { $, hydrateMedia } from './modules/utils.js';
 import { renderAll } from './modules/render.js';
 import { initHero, initEmailCopy } from './modules/hero.js';
-import { scroll, initScrollMotion } from './modules/motion.js';
+import { scroll } from './modules/motion.js';
 import { initNav } from './modules/nav.js';
 import { initGallery } from './modules/gallery.js';
 import { initFavorites } from './modules/favorites.js';
@@ -13,6 +13,7 @@ import { initLibrary } from './modules/library.js';
 import { initGuestbook } from './modules/guestbook.js';
 import { createPlayer } from './modules/music-player.js';
 import { initTilt } from './modules/fx.js';
+import { initAtelier } from './modules/atelier.js';
 
 /* Mỗi module chạy độc lập: một lỗi không làm hỏng phần còn lại */
 const safe = (name, fn) => { try { return fn(); } catch (err) { console.warn(`[HUB] ${name} lỗi:`, err); return undefined; } };
@@ -31,4 +32,4 @@ safe('player', () => createPlayer(CONFIG));
 safe('fx', initTilt);
 safe('media', () => hydrateMedia());
 
-safe('scroll-motion', initScrollMotion);
+safe('atelier', initAtelier);

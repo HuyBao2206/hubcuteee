@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>(function (c) { c.add('js'); try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) c.add('motion'); } catch (e) {} })(document.documentElement.classList);</script>
 
   <title>Bảo Huy (HUB) — Freelancer</title>
   <meta name="description" content="Bio của Bảo Huy (HUB) — Freelancer. Biến những nơi ta hằng mong ước thành những con đường ta đã từng đi qua.">
@@ -32,11 +32,11 @@
   <!-- Fonts: Google Fonts tự chia subset (có vietnamese). Chữ Hán/Hàn chỉ tải đúng các ký tự cần dùng (&text=). -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Dancing+Script:wght@600&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Dancing+Script:wght@600&display=swap" media="print" onload="this.media='all'">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@600&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500&family=Noto+Sans+KR:wght@400;500&text=%E4%BD%A0%E5%A5%BD%E5%8E%BB%E6%9C%89%E9%A3%8E%E7%9A%84%E5%9C%B0%E6%96%B9%E4%B8%AD%E6%96%87%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%ED%95%9C%EA%B5%AD%EC%96%B4&display=swap" media="print" onload="this.media='all'">
   <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Dancing+Script:wght@600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@600&display=swap">
   </noscript>
 
   <link rel="stylesheet" href="assets/css/tokens.css">
@@ -52,6 +52,7 @@
   <link rel="stylesheet" href="assets/css/sections/library.css">
 
   <link rel="stylesheet" href="assets/css/journal.css">
+  <link rel="stylesheet" href="assets/css/atelier.css">
 
   <link rel="modulepreload" href="assets/js/main.js">
   <link rel="modulepreload" href="assets/js/config.js">
@@ -62,6 +63,7 @@
 </head>
 <body>
   <a class="skip-link" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
+  <div class="atmos" aria-hidden="true"><div class="atmos__stars"></div><div class="atmos__pool atmos__pool--cool"></div><div class="atmos__pool atmos__pool--violet"></div><div class="atmos__pool atmos__pool--amber"></div></div>
 
   <!-- ============ NAV ============ -->
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
@@ -105,6 +107,8 @@
         <source media="(max-width: 680px)" srcset="assets/images/moonlit-mobile.webp">
         <img src="assets/images/moonlit-river.webp" alt="" width="1800" height="693" fetchpriority="high">
       </picture>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__mist" aria-hidden="true"></div>
       <div class="container hero__inner">
         <div class="hero__copy">
           <p class="eyebrow hero__hello">Xin chào, mình là</p>

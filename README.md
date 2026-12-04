@@ -148,13 +148,15 @@ Mỗi cuốn sách là một trang web riêng HUB đang viết. Toàn bộ dữ 
 index.html · 404.html · manifest.webmanifest · .nojekyll
 assets/
   css/        tokens.css (màu, font, motion) · base.css · components.css · journal.css · sections/*.css
+              atelier.css ← lớp chỉ đạo nghệ thuật: bầu trời sao, ánh trăng, vàng lá, vũ đạo chuyển động
   js/
     config.js         ← NỘI DUNG Ở ĐÂY
     data/tarot.js     ← 78 lá tarot
     main.js           ← ghép các module
     modules/          render, nav, hero, motion, gallery, favorites,
                       guestbook(-service), music-player, fx, toast, icons, utils,
-                      this-or-that, oracle, tarot-art, library
+                      this-or-that, oracle, tarot-art, library,
+                      atelier (hé lộ theo cuộn, header kính mờ, nút từ tính, đèn lồng con trỏ)
   images/  music/  icons/
 supabase/schema.sql
 .github/workflows/supabase-keepalive.yml
@@ -165,7 +167,7 @@ supabase/schema.sql
 - **Thư viện (pin version, qua jsDelivr):** supabase-js 2.116.0 (bản UMD, **chỉ tải khi đã cấu hình Supabase**).
 - **Không dùng Swiper:** carousel tự viết bằng CSS `scroll-snap`. Vuốt native mượt trên điện thoại, nhẹ hơn khoảng 150KB, vẫn cuộn được khi JS tắt. Đầy đủ tính năng brief yêu cầu: loop vô hạn (clone 2 bên), 2 nút ‹ › trên desktop, kéo chuột, phím mũi tên, trackpad ngang, autoplay 10 giây có vòng tiến độ quanh nút › và thanh progress, tự dừng khi hover/tương tác/tab ẩn/ngoài màn hình.
 - **Dữ liệu từ `config.js`:** HTML chỉ có khung, cộng một ít nội dung dự phòng (tên, quote, mạng xã hội) để người tắt JS vẫn đọc được.
-- Trang dùng cuộn gốc của trình duyệt. Phần tiêu đề hiện dần bằng Web Animations API khi vào màn hình và tôn trọng tùy chọn giảm chuyển động.
+- Trang dùng cuộn gốc của trình duyệt. Màn mở đầu hero chạy bằng CSS thuần (lớp `.motion` gắn ngay trong `<head>`), tiêu đề các chương trồi lên theo từng từ khi vào màn hình, parallax hero/album dùng CSS scroll-driven animation (chạy trên compositor; trình duyệt chưa hỗ trợ thì dùng rAF trên desktop). Chỉ animate transform/opacity để giữ 60fps. Bật "giảm chuyển động" thì trang hiện đầy đủ và tĩnh.
 - **Tiếng Việt:** chuỗi được chuẩn hoá NFC trước khi tách chữ. Chữ Hán/Hàn chỉ tải đúng các ký tự cần dùng (tham số `&text=` của Google Fonts).
 - **Ký hiệu ♋** vẽ bằng SVG thay vì ký tự Unicode, vì nhiều máy hiển thị ký tự này thành emoji.
 - **Thẻ meta OG** viết sẵn trong HTML vì scraper của Facebook/Zalo không chạy JS. `canonical`, `og:url` và JSON-LD vẫn được đồng bộ lại từ `config.site.url` khi trang chạy.
