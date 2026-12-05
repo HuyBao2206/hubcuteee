@@ -263,6 +263,17 @@ html[data-theme="light"] .gallery__rail span { background: linear-gradient(90deg
 html[data-theme="light"] .bento__item { border-color: rgba(31, 28, 24, .1); }
 html[data-theme="light"] .bento__item:hover { border-color: rgba(122, 85, 24, .32); }
 
+/* Thẻ trong khung cuộn ngang: bóng gọn để không bị khung cắt thành mảng chữ nhật trên giấy */
+html[data-theme="light"] :is(.carousel__track, .bento) {
+  --shadow-float: 0 1px 0 rgba(255, 255, 255, .5) inset, 0 14px 24px -16px rgba(74, 50, 14, .42);
+  --shadow-lift: 0 22px 36px -20px rgba(74, 50, 14, .5), 0 0 0 1px rgba(150, 110, 40, .1);
+  --shadow-1: 0 12px 22px -16px rgba(74, 50, 14, .4);
+  --shadow-2: 0 14px 26px -18px rgba(74, 50, 14, .45);
+}
+/* thẻ ở hai mép tan dần vào giấy thay vì thành mảng xám */
+html[data-theme="light"] .carousel__track { -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent); }
+html[data-theme="light"] .carousel__slide.is-far { opacity: .7; }
+
 /* Yêu thích */
 html[data-theme="light"] .tabs { background: rgba(255, 255, 255, .62); border-color: var(--line-soft); box-shadow: inset 0 1px 0 #fff, 0 12px 30px -22px rgba(74, 50, 14, .4); }
 html[data-theme="light"] .carousel__nav { background: rgba(255, 252, 246, .92); border-color: var(--line-soft); }
