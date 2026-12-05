@@ -40,7 +40,7 @@ export function initGallery(items) {
       imgEl.src = it.src;
       imgEl.alt = it.alt || `Ảnh ${index + 1}`;
       countEl.textContent = `${index + 1} / ${items.length}`;
-      capEl.textContent = it.caption || it.alt || '';
+      capEl.textContent = it.caption || '';
       imgEl.style.transform = '';
       imgEl.style.opacity = '1';
     };

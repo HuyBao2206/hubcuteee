@@ -36,15 +36,15 @@ export const CONFIG = {
 
   // Ảnh cá nhân cho mục "Khoảnh khắc". Ảnh gốc ở assets/images/photos/1.jpg…6.jpg,
   // bản nén WebP (cạnh dài ≤ 1600px) ở assets/images/photos/web/ — trang dùng bản nén cho nhẹ.
-  // alt: mô tả ảnh (cho người dùng trình đọc màn hình) · caption: chú thích hiện khi hover/xem lớn.
+  // alt: mô tả ảnh (cho người dùng trình đọc màn hình) · caption (tuỳ chọn): chú thích hiện trên ảnh — để trống thì không hiện.
   // width/height = kích thước thật của ảnh → khung giữ đúng tỉ lệ, không cắt người trong ảnh.
   gallery: [
-    { src: "assets/images/photos/web/1.webp", alt: "Huy ngồi trên bãi đá trước mặt biển", caption: "Chiều trên bãi đá", width: 1200, height: 1600 },
-    { src: "assets/images/photos/web/2.webp", alt: "Huy tựa lan can, phía sau là vịnh biển", caption: "Gió ngoài khơi", width: 1200, height: 1600 },
-    { src: "assets/images/photos/web/3.webp", alt: "Huy đứng trước cửa kính tiệm bánh", caption: "Ghé tiệm bánh", width: 1200, height: 1600 },
-    { src: "assets/images/photos/web/4.webp", alt: "Huy bên những biển chỉ đường nhiều màu", caption: "Một góc phố", width: 1178, height: 1600 },
-    { src: "assets/images/photos/web/5.webp", alt: "Huy ngồi dưới mái ngói, sau lưng là chiếc nón", caption: "Dưới mái ngói", width: 900, height: 1600 },
-    { src: "assets/images/photos/web/6.webp", alt: "Huy đứng cạnh lan can gỗ bên dòng nước", caption: "Bên bến nước", width: 1200, height: 1600 },
+    { src: "assets/images/photos/web/1.webp", alt: "Huy ngồi trên bãi đá trước mặt biển", width: 1200, height: 1600 },
+    { src: "assets/images/photos/web/2.webp", alt: "Huy tựa lan can, phía sau là vịnh biển", width: 1200, height: 1600 },
+    { src: "assets/images/photos/web/3.webp", alt: "Huy đứng trước cửa kính tiệm bánh", width: 1200, height: 1600 },
+    { src: "assets/images/photos/web/4.webp", alt: "Huy bên những biển chỉ đường nhiều màu", width: 1178, height: 1600 },
+    { src: "assets/images/photos/web/5.webp", alt: "Huy ngồi dưới mái ngói, sau lưng là chiếc nón", width: 900, height: 1600 },
+    { src: "assets/images/photos/web/6.webp", alt: "Huy đứng cạnh lan can gỗ bên dòng nước", width: 1200, height: 1600 },
   ],
 
   favorites: {
@@ -190,5 +190,23 @@ export const CONFIG = {
     minFillSeconds: 3,
     blockLinks: true,
     moods: ["🌙", "✨", "🌊", "🌸", "🎧", "💌"], // nhớ sửa cả danh sách trong supabase/schema.sql nếu đổi
+  },
+
+  // "Bầu trời sống": giao diện đổi theo giờ, thứ, mùa và ngày lễ của người xem (giờ trên máy họ).
+  // Thử trước bất kỳ thời điểm nào bằng cách thêm vào cuối link: ?time=21:30&date=2026-12-24
+  ambience: {
+    greetings: {
+      morning: "Chào buổi sáng! Làm một ly cà phê rồi khám phá nhé ☕",       // 05:00 – 08:59
+      day:     "Chúc bạn một ngày làm việc/học tập thật năng suất ✨",        // 09:00 – 16:59
+      dusk:    "Hoàng hôn rồi, thư giãn một chút cùng mình nhé 🌇",           // 17:00 – 18:59
+      evening: "Buổi tối chill nhé! Bốc thử một quẻ Tarot không? 🌙",         // 19:00 – 23:59
+      night:   "Cú đêm chưa ngủ à? Chào mừng đến với thế giới về đêm 🦉",     // 00:00 – 04:59
+    },
+    weekend: "Cuối tuần vui vẻ! Hôm nay của bạn thế nào? 🥂",                // Thứ Bảy, Chủ Nhật
+    newYear: "Chúc mừng năm mới! Bốc quẻ đầu năm xem vận may nhé 🧧",        // tháng 1 – 2
+    status: {
+      monday: "Đang nạp năng lượng đầu tuần 🔋",
+      friday: "TGIF! Sắp được xả hơi rồi 🎉",
+    },
   },
 };

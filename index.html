@@ -3,7 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <script>(function (c) { c.add('js'); try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) c.add('motion'); } catch (e) {} })(document.documentElement.classList);</script>
+  <script>(function (d, c) { c.add('js'); try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) c.add('motion'); } catch (e) {}
+    /* Bầu trời sống: đặt giai đoạn trong ngày ngay từ đầu để không nháy màu (xem assets/js/modules/ambience.js) */
+    try { var t = (new URLSearchParams(location.search).get('time') || '').match(/^(\d{1,2})/), h = t ? +t[1] % 24 : new Date().getHours(),
+      p = h < 5 ? 'night' : h < 9 ? 'morning' : h < 17 ? 'day' : h < 19 ? 'dusk' : 'evening';
+      d.setAttribute('data-phase', p); d.setAttribute('data-theme', p === 'morning' || p === 'day' ? 'light' : 'dark'); } catch (e) {}
+  })(document.documentElement, document.documentElement.classList);</script>
 
   <title>Bảo Huy (HUB) — Freelancer</title>
   <meta name="description" content="Bio của Bảo Huy (HUB) — Freelancer. Biến những nơi ta hằng mong ước thành những con đường ta đã từng đi qua.">
@@ -53,6 +58,7 @@
 
   <link rel="stylesheet" href="assets/css/journal.css">
   <link rel="stylesheet" href="assets/css/atelier.css">
+  <link rel="stylesheet" href="assets/css/ambience.css">
 
   <link rel="modulepreload" href="assets/js/main.js">
   <link rel="modulepreload" href="assets/js/config.js">
@@ -108,7 +114,7 @@
         <img src="assets/images/moonlit-river.webp" alt="" width="1800" height="693" fetchpriority="high">
       </picture>
       <div class="hero__glow" aria-hidden="true"></div>
-      <div class="hero__mist" aria-hidden="true"></div>
+      <div class="hero__mist" aria-hidden="true"></div><div class="hero__tint" aria-hidden="true"></div>
       <div class="container hero__inner">
         <div class="hero__copy">
           <p class="eyebrow hero__hello">Xin chào, mình là</p>

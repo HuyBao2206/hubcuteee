@@ -14,6 +14,7 @@ import { initGuestbook } from './modules/guestbook.js';
 import { createPlayer } from './modules/music-player.js';
 import { initTilt } from './modules/fx.js';
 import { initAtelier } from './modules/atelier.js';
+import { initAmbience } from './modules/ambience.js';
 
 /* Mỗi module chạy độc lập: một lỗi không làm hỏng phần còn lại */
 const safe = (name, fn) => { try { return fn(); } catch (err) { console.warn(`[HUB] ${name} lỗi:`, err); return undefined; } };
@@ -33,3 +34,4 @@ safe('fx', initTilt);
 safe('media', () => hydrateMedia());
 
 safe('atelier', initAtelier);
+safe('ambience', () => initAmbience(CONFIG));
