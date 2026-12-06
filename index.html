@@ -60,6 +60,7 @@
   <link rel="stylesheet" href="assets/css/atelier.css">
   <link rel="stylesheet" href="assets/css/ambience.css">
 
+  <link rel="stylesheet" href="assets/minigames/hub.css">
   <link rel="modulepreload" href="assets/js/main.js">
   <link rel="modulepreload" href="assets/js/config.js">
 
@@ -82,6 +83,7 @@
         <li><a href="#gioi-thieu" data-nav="gioi-thieu">Giới thiệu</a></li>
         <li><a href="#yeu-thich" data-nav="yeu-thich">Yêu thích</a></li>
         <li><a href="#tin-hieu" data-nav="tin-hieu">Tín hiệu</a></li>
+        <li><a href="#tieu-dao-cac" data-nav="tieu-dao-cac">Tiêu Dao Các</a></li>
         <li><a href="#thu-vien" data-nav="thu-vien">Thư viện</a></li>
         <li><a href="#luu-but" data-nav="luu-but">Lưu bút</a></li>
       </ul>
@@ -98,8 +100,9 @@
         <li><a href="#gioi-thieu"><small>01</small>Giới thiệu</a></li>
         <li><a href="#yeu-thich"><small>02</small>Yêu thích</a></li>
         <li><a href="#tin-hieu"><small>03</small>Tín hiệu</a></li>
-        <li><a href="#thu-vien"><small>04</small>Thư viện</a></li>
-        <li><a href="#luu-but"><small>05</small>Lưu bút</a></li>
+        <li><a href="#tieu-dao-cac"><small>04</small>Tiêu Dao Các</a></li>
+        <li><a href="#thu-vien"><small>05</small>Thư viện</a></li>
+        <li><a href="#luu-but"><small>06</small>Lưu bút</a></li>
       </ol>
     </nav>
     <p class="menu-overlay__foot">Bảo Huy · HUB · <span class="font-script">moonlit journey</span></p>
@@ -209,6 +212,27 @@
       </div>
     </section>
 
+    <section class="section tdc" id="tieu-dao-cac" data-nav="tieu-dao-cac" aria-labelledby="tdc-title">
+      <div class="container">
+        <div class="tdc-banner">
+          <header>
+            <p class="tdc-kicker">Tiên sơn · Hội quán</p>
+            <h2 id="tdc-title">Tiêu Dao <em>Các</em></h2>
+            <p class="tdc-intro">Ghé tiên sơn, khắc tên lên ngọc bài và chọn một bí cảnh để thăm dò.</p>
+          </header>
+          <div class="tdc-pass" id="tdc-pass"></div>
+        </div>
+        <div class="tdc-rooms-heading"><h3>Lục đại bí cảnh</h3><span>Phòng thử nghiệm</span></div>
+        <div class="tdc-grid" id="tdc-grid"></div>
+        <p class="tdc-footnote">Linh thạch là điểm giải trí ảo. Không nạp, rút, chuyển nhượng, mua bán hay quy đổi. Danh xưng và điểm chỉ lưu trên trình duyệt này.</p>
+        <noscript>Bật JavaScript để mở ngọc bài và tham quan các phòng.</noscript>
+        <dialog class="tdc-dialog" id="tdc-dialog" aria-labelledby="tdc-dialog-title">
+          <button type="button" class="tdc-close" aria-label="Đóng">×</button>
+          <div class="tdc-sheet"></div>
+        </dialog>
+      </div>
+    </section>
+
     <!-- ============ HUB KNOWLEDGE LIBRARY ============ -->
     <section class="library-sec section" id="thu-vien" data-nav="thu-vien" aria-labelledby="library-title">
       <div class="container">
@@ -295,5 +319,6 @@
   <noscript><p class="noscript">Trình duyệt đang tắt JavaScript — bạn vẫn đọc được thông tin chính, nhưng các hiệu ứng và sổ lưu bút sẽ không hoạt động.</p></noscript>
 
   <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/minigames/hub.js"></script>
 </body>
 </html>

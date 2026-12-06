@@ -1,0 +1,92 @@
+.tdc {
+  --tdc-gold: #e8cb98;
+  --tdc-jade: #afdac1;
+  --tdc-muted: #bdcfc6;
+  --tdc-line: rgb(208 206 159 / .29);
+  color: #f2eee1;
+}
+.tdc [hidden] { display: none !important; }
+.tdc-banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr minmax(285px, .62fr);
+  gap: 2rem;
+  align-items: center;
+  padding: clamp(1.5rem, 4vw, 4rem);
+  background: linear-gradient(90deg, #112323e8, #10242655 43%, transparent 68%),
+    url(art/peaks.svg) center / cover, #193332;
+  border: 1px solid var(--tdc-line);
+  border-radius: 8px 32px 8px 32px;
+  box-shadow: inset 0 0 0 5px #dae5c908, 0 18px 48px -32px #000;
+}
+.tdc-kicker, .tdc-card-copy > small:first-child {
+  font: 500 .72rem/1.5 var(--font-body, sans-serif); letter-spacing: .16em;
+  text-transform: uppercase; color: var(--tdc-gold);
+}
+.tdc-banner h2 { margin: .65rem 0; font: 400 clamp(3.5rem, 7vw, 7rem)/1.06 var(--font-display); letter-spacing: -.045em; }
+.tdc-banner h2 em { color: #ecd3a4; }
+.tdc-intro { max-width: 31ch; line-height: 1.65; color: #e0e6dc; }
+.tdc-pass, .tdc-dialog {
+  background: linear-gradient(130deg, #223b37, #132a2a 58%, #182a2c);
+  border: 1px solid var(--tdc-line); color: #f0ede3;
+  border-radius: 6px 18px; padding: clamp(1rem, 2.5vw, 2.1rem);
+}
+.tdc-pass { min-width: 0; box-shadow: inset 0 0 0 4px #e3d8aa08, 0 12px 35px #08181760; }
+.tdc-pass-head { display: flex; align-items: center; gap: .8rem; }
+.tdc-pass-head .tdc-insignia { width: 58px; flex: none; }
+.tdc-pass-head strong, .tdc-pass-head small { display: block; overflow-wrap: anywhere; }
+.tdc-pass-head strong { font: 500 1.45rem/1.25 var(--font-display); }
+.tdc-pass-head small, .tdc-footnote, .tdc-wallet span { color: var(--tdc-muted); font-size: .85rem; }
+.tdc-wallet { margin: 1rem 0; border-block: 1px solid var(--tdc-line); padding: .6rem 0; display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.tdc-wallet b { color: var(--tdc-gold); font: 500 1.6rem/1.2 var(--font-display); }
+.tdc-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .9rem; }
+.tdc-primary, .tdc-link, .tdc-close { min-height: 44px; cursor: pointer; font-size: .85rem; }
+.tdc-primary { background: linear-gradient(120deg, #dae8c9, #9ac4ad); color: #15362c; padding: .55rem .95rem; border: 1px solid #c6dfc1; border-radius: 4px 12px; font-weight: 600; }
+.tdc-primary:disabled { background: #304d43; color: #ccdecf; border-color: var(--tdc-line); cursor: default; }
+.tdc-link { text-decoration: underline; text-underline-offset: 4px; color: var(--tdc-gold); }
+.tdc-feedback:not(:empty), .tdc-error:not(:empty) { margin-block: .65rem; font-size: .88rem; }
+.tdc-rooms-heading { margin: 2rem 0 1rem; display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.tdc-rooms-heading h3 { font: 400 clamp(1.8rem, 3vw, 2.6rem)/1.2 var(--font-display); }
+.tdc-rooms-heading span { font-size: .8rem; color: var(--tdc-muted); }
+.tdc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.tdc-card {
+  position: relative; isolation: isolate; cursor: pointer; text-align: left;
+  display: flex; align-items: center; gap: .7rem; width: 100%; min-width: 0;
+  padding: 1rem .9rem; min-height: 128px; border: 1px solid var(--tdc-line);
+  border-radius: 4px 19px; color: #f7f1e4; background: #18292d;
+  background-image: linear-gradient(115deg, color-mix(in srgb,var(--tdc-accent) 17%,transparent), transparent 62%);
+  box-shadow: inset 0 0 0 3px #ece6c805;
+}
+.tdc-card .tdc-insignia { width: clamp(60px, 6.6vw, 100px); flex: none; }
+.tdc-card-copy > * { display: block; }
+.tdc-card-copy strong { font: 500 clamp(1.24rem, 1.7vw, 1.7rem)/1.16 var(--font-display); margin: .24rem 0 .5rem; }
+.tdc-card-copy small:last-child { color: var(--tdc-jade); font-size: .75rem; }
+.tdc-card[data-locked="true"] .tdc-card-copy small:last-child { color: #dbc7a6; }
+.tdc-arrow { position: absolute; right: .9rem; top: .9rem; width: .52rem; height: .52rem; border-top: 1px solid; border-right: 1px solid; color: var(--tdc-accent); }
+.tdc-arrow::before { content: ""; position: absolute; top: -1px; right: 0; width: .68rem; height: 1px; background: currentColor; transform-origin: right; transform: rotate(-45deg); }
+.tdc button:focus-visible, .tdc summary:focus-visible { outline: 2px solid #f6dc9f; outline-offset: 3px; }
+@media (hover:hover) { .tdc-card:hover { border-color: var(--tdc-accent); background-color: #233737; } }
+@media (prefers-reduced-motion:no-preference) { .tdc-card { transition: transform .22s, border-color .22s; } .tdc-card:active { transform: scale(.985); } }
+.tdc-card:active { border-color: #f6e6bd; }
+.tdc-footnote { margin: 1.25rem 0 0; max-width: 88ch; }
+.tdc-dialog { margin: auto; width: min(440px, calc(100% - 2rem)); max-height: calc(100dvh - 3rem); overflow: auto; overscroll-behavior: contain; padding: 2rem; }
+.tdc-dialog::backdrop { background: rgb(6 14 18 / .86); }
+html:has(.tdc-dialog[open]) { overflow: hidden; }
+.tdc-dialog h2 { font: 500 2.25rem/1.15 var(--font-display); margin: .4rem 0 .85rem; }
+.tdc-sheet > p:not(.tdc-kicker) { font-size: .92rem; line-height: 1.55; color: #d6e1d8; margin: .85rem 0; }
+.tdc-close { position: absolute; right: 6px; top: 6px; width: 44px; font-size: 1.5rem; color: #f0e2cc; }
+.tdc-dialog .tdc-insignia { width: 130px; margin: 0 auto 1rem; }
+.tdc-dialog label { display: block; font-size: .88rem; margin: .85rem 0 .35rem; }
+.tdc-dialog input, .tdc-dialog select { width: 100%; padding: .6rem; min-height: 44px; background: #102321; color: #f0eee3; border: 1px solid #79938a; border-radius: 5px; font: inherit; }
+.tdc-dialog form > button { margin-top: .75rem; }
+.tdc-info { margin: .35rem 0; color: var(--tdc-muted); font-size: .85rem; }
+.tdc-info summary { cursor: pointer; padding-block: .5rem; }
+.tdc-notice { background: #0c2024; border-left: 2px solid var(--tdc-gold); padding: .75rem; }
+.tdc-error { color: #ffc4ae; }
+@media (max-width: 980px) { .tdc-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 700px) {
+  .tdc-banner { grid-template-columns: minmax(0,1fr); gap: 1.5rem; padding: 1.3rem; background-image: linear-gradient(90deg, #102423c9, #1024237a 75%, #10242340), url(art/peaks.svg); background-size: auto, auto 64%; background-position: center, 34% top; background-repeat: no-repeat; }
+  .tdc-banner header { padding: 1.3rem 0 .3rem; }
+  .tdc-intro { max-width: 24ch; }
+}
+@media (max-width: 540px) { .tdc-grid { grid-template-columns: minmax(0,1fr); gap: .75rem; } .tdc-card { min-height: 96px; gap: 1rem; } .tdc-card .tdc-insignia { width: 76px; } }
