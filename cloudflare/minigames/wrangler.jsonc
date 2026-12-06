@@ -1,0 +1,11 @@
+{
+  "name": "hub-tieu-dao-cac",
+  "main": "worker.js",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "hub-tieu-dao-cac-db",
+    "database_id": "00000000-0000-0000-0000-000000000000"
+  }]
+}

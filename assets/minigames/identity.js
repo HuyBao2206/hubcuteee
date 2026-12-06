@@ -28,6 +28,6 @@ export function identity(sheet, mode, submit, switchMode) {
   });
   sheet.replaceChildren(h('p',{class:'tdc-kicker'}, 'Bản Mệnh Ngọc Bài'),
     h('h2',{id:'tdc-dialog-title'},create ? 'Khai mở danh xưng' : 'Tái nhập bí cảnh'),
-    h('p',{},'Dùng chữ cái không dấu và số. Ngọc bài chỉ lưu trên trình duyệt này.'), form,
+    h('p',{},'Dùng 1–64 chữ cái không dấu hoặc chữ số. Ai biết danh xưng cũng có thể mở ngọc bài, xem số dư và điểm danh thay bạn.'), form,
     h('button',{type:'button',class:'tdc-link',onclick:switchMode},create ? 'Đã có ngọc bài? Tái nhập' : 'Khai mở danh xưng mới'));
 }

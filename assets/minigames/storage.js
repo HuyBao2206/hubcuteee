@@ -1,50 +1,48 @@
-import { relations } from './config.js';
-import { allowance, normalizeName } from './player.js';
+import { apiOrigin } from './endpoint.js';
+import { normalizeName } from './player.js';
 
-const prefix = 'hub.tdc.v1.';
-const active = prefix + 'active';
-function profile(name) {
-  const raw = localStorage.getItem(prefix + 'jade.' + name);
-  return raw === null ? null : JSON.parse(raw);
+const active = 'hub.tdc.online.active';
+const signal = 'hub.tdc.online.refresh';
+const messages = {
+  duplicate:'Danh xưng đã tồn tại. Hãy chọn Tái nhập bí cảnh.',
+  missing:'Chưa tìm thấy danh xưng trực tuyến. Hãy khai mở ngọc bài mới.',
+  claimed:'Hôm nay đạo hữu đã lĩnh linh thạch.',
+  relation:'Hãy chọn quan hệ với HUB.',
+  name:'Dùng từ 1 đến 64 chữ cái không dấu hoặc chữ số.',
+};
+async function request(path, body) {
+  if (!apiOrigin) throw Error('Ngọc bài trực tuyến đang chờ kết nối máy chủ.');
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 10000);
+  let response, profile;
+  try {
+    response = await fetch(apiOrigin + path, {method:'POST', credentials:'omit', cache:'no-store',
+      headers:{'Content-Type':'application/json'}, body:JSON.stringify(body), signal:controller.signal});
+    profile = await response.json();
+  } catch { throw Error('Mất kết nối với ngọc bài. Kiểm tra mạng và thử lại.'); }
+  finally { clearTimeout(timer); }
+  if (!response.ok) throw Error(messages[profile?.error] || 'Máy chủ ngọc bài tạm thời không khả dụng. Hãy thử lại.');
+  if (profile?.name !== body.name || !Number.isSafeInteger(profile.balance) || !profile.today || !profile.reward)
+    throw Error('Phản hồi ngọc bài không hợp lệ. Hãy thử lại.');
+  return {...profile, claimed:profile.lastClaimDay === profile.today};
 }
-function claimPrefix(name) { return prefix + 'claim.' + name + '.'; }
-
 export const vault = {
-  async current() {
-    const name = localStorage.getItem(active);
-    const jade = name && profile(name);
-    if (!jade) return null;
-    const ledger = claimPrefix(name);
-    let balance = 0;
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (key?.startsWith(ledger)) balance += Number(localStorage.getItem(key));
-    }
-    return { ...jade, balance, claimed: localStorage.getItem(ledger + allowance().day) !== null };
-  },
+  get name() { return localStorage.getItem(active); },
+  async current() { return this.name ? request('/profiles/enter',{name:this.name}) : null; },
   async open(raw, relation) {
     const name = normalizeName(raw);
-    const save = () => {
-      if (relation !== undefined) {
-        if (!relations.some(([label]) => label === relation)) throw Error('Hãy chọn quan hệ với HUB.');
-        if (profile(name)) throw Error('Danh xưng đã tồn tại. Hãy chọn Tái nhập bí cảnh.');
-        localStorage.setItem(prefix + 'jade.' + name, JSON.stringify({ name, relation }));
-      } else if (!profile(name)) throw Error('Không tìm thấy danh xưng trên trình duyệt này.');
-      localStorage.setItem(active, name);
-    };
-    if (navigator.locks) await navigator.locks.request(prefix + name, save);
-    else save();
+    const profile = await request(relation === undefined ? '/profiles/enter' : '/profiles/create',{name,relation});
+    localStorage.setItem(active,name);
+    return profile;
   },
   async leave() { localStorage.removeItem(active); },
   async claim(name) {
-    if (!name || localStorage.getItem(active) !== name || !profile(name)) throw Error('Hãy tái nhập danh xưng để điểm danh.');
-    const { day, amount } = allowance();
-    const key = claimPrefix(name) + day;
-    if (localStorage.getItem(key) !== null) throw Error('Hôm nay đạo hữu đã lĩnh linh thạch.');
-    localStorage.setItem(key, String(amount));
-    return amount;
+    if (!name || this.name !== name) throw Error('Hãy tái nhập danh xưng để điểm danh.');
+    const profile = await request('/claims',{name});
+    localStorage.setItem(signal,String(Date.now()));
+    return profile;
   },
   subscribe(refresh) {
-    window.addEventListener('storage', e => { if (e.key === null || e.key.startsWith(prefix)) refresh(); });
+    window.addEventListener('storage', e => { if ([null,active,signal].includes(e.key)) refresh(); });
   },
 };

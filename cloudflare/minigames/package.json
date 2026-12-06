@@ -1,0 +1,12 @@
+{
+  "name": "hub-tieu-dao-cac-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test.mjs",
+    "setup": "node setup.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.171.0"
+  }
+}

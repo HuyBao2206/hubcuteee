@@ -10,6 +10,3 @@ export const relations = [
     ['Tâm thượng nhân','心上人','Người trong lòng, người thầm thương trộm nhớ hoặc người yêu.'],
     ['Phu thê / Bạn đời','夫妻 / 伴侶','Vợ chồng, người gắn bó trọn đời.']
   ];
-
-export const weekdayReward = 20000000;
-export const weekendReward = 50000000;
