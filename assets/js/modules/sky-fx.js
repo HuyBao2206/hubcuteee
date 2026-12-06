@@ -589,7 +589,9 @@ export function fireworks({ duration = 5000, light = false } = {}) {
   };
 
   let raf = 0, last = 0, t0 = 0;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const frame = (now) => {
+    if (reduced.matches) { end(); return; }
     if (!t0) t0 = now;
     const t = (now - t0) / 1000, dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
     last = now;

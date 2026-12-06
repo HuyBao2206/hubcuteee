@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" preserveAspectRatio="none">
+  <defs>
+    <filter id="diffuse" x="-8%" y="-12%" width="116%" height="124%">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+    <radialGradient id="silk" cx="56%" cy="68%" r="56%">
+      <stop stop-color="white" stop-opacity=".66"/>
+      <stop offset=".54" stop-color="white" stop-opacity=".29"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="thread">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".27" stop-color="white" stop-opacity=".15"/>
+      <stop offset=".56" stop-color="white" stop-opacity=".79"/>
+      <stop offset=".81" stop-color="white" stop-opacity=".32"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#silk)" filter="url(#diffuse)">
+    <path d="M-100 531C203 604 338 401 555 307S903 294 1058 167Q1175 71 1280-36C1120 45 1031 117 896 138C712 167 646 137 481 265S174 538-100 474Z"/>
+    <path opacity=".52" d="M281 441C453 345 547 230 737 215S987 187 1172 62C1073 180 954 253 787 249S479 302 281 441Z"/>
+  </g>
+  <g fill="none" stroke="url(#thread)" stroke-width="1.2" opacity=".78">
+    <path d="M-100 531C203 604 338 401 555 307S903 294 1058 167Q1175 71 1280-36"/>
+    <path opacity=".49" d="M84 532C275 532 385 365 583 290S902 282 1068 152"/>
+    <path opacity=".32" d="M358 404C531 281 600 237 760 231S1007 193 1134 99"/>
+  </g>
+</svg>

@@ -11,11 +11,15 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Dancing+Script:wght@600&display=swap">
   <!-- CSS viết inline vì trang 404 có thể được phục vụ ở bất kỳ độ sâu đường dẫn nào -->
   <style>
-    :root { --night: #0B1020; --night2: #121A33; --pearl: #EDE9E3; --silver: #AEB8CC; --gold: #E8C27A; --gold-soft: #F3DDAB; --gold-deep: #C99A4B; }
+    :root { --night: #0B1020; --pearl: #EDE9E3; --silver: #AEB8CC; --gold: #E8C27A; --gold-soft: #F3DDAB; --gold-deep: #C99A4B; }
     * { box-sizing: border-box; }
     html, body { height: 100%; }
     body { margin: 0; display: grid; place-items: center; padding: 24px 16px; overflow: hidden; color: var(--pearl); font-family: "Be Vietnam Pro", system-ui, sans-serif; text-align: center;
-      background: radial-gradient(900px 600px at 70% 10%, rgba(232,194,122,.08), transparent 60%), linear-gradient(180deg, var(--night), var(--night2)); }
+      background:
+        radial-gradient(ellipse 70% 84% at -6% 70%, #19424a, transparent 86%),
+        radial-gradient(ellipse 65% 78% at 99% 7%, #38314e, transparent 89%),
+        radial-gradient(ellipse 62% 48% at 72% 108%, #393038, transparent 92%),
+        var(--night); }
     .stars { position: fixed; inset: 0; pointer-events: none; background-image:
       radial-gradient(1px 1px at 10% 20%, #fff8 50%, transparent 51%), radial-gradient(1px 1px at 30% 70%, #fff6 50%, transparent 51%),
       radial-gradient(1.5px 1.5px at 55% 30%, #F3DDABaa 50%, transparent 51%), radial-gradient(1px 1px at 80% 60%, #fff7 50%, transparent 51%),

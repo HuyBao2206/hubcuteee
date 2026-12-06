@@ -64,7 +64,9 @@ export const env = {
   get touch() { return mq('(hover: none), (pointer: coarse)').matches; },
   get lowPower() {
     const c = navigator.connection;
-    return (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || !!(c && c.saveData);
+    return (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4)
+      || (navigator.deviceMemory > 0 && navigator.deviceMemory <= 2)
+      || !!c?.saveData;
   },
   get mobile() { return mq('(max-width: 767px)').matches; },
 };

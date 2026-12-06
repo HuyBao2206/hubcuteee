@@ -99,13 +99,14 @@ function initHeader() {
   update();
 }
 
-/* ——— Bầu trời đổi sắc theo chương ——— */
-function initSky() {
-  const SKY = { 'tin-hieu': 'violet', 'thu-vien': 'amber', 'this-or-that': 'amber', 'luu-but': 'cool' };
-  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (e.isIntersecting) html.dataset.sky = SKY[e.target.id] || 'cool';
-  }), { rootMargin: '-45% 0px -45% 0px' });
-  $$('main > section').forEach((s) => io.observe(s));
+/* Chỉ chuyển động dải sáng khi còn nhìn thấy tranh. */
+function initHeroDrift() {
+  const hero = $('.hero');
+  if (!hero) return;
+  let inView = false;
+  const sync = () => hero.classList.toggle('has-drift', inView && !document.hidden);
+  onVisible(hero, (visible) => { inView = visible; sync(); }, { rootMargin: '0px' });
+  document.addEventListener('visibilitychange', sync);
 }
 
 /* ——— Parallax hero dự phòng cho trình duyệt chưa có scroll-timeline (chỉ desktop) ——— */
@@ -131,7 +132,7 @@ function initHeroParallaxFallback() {
 
 /* ——— Đèn lồng theo con trỏ (desktop) ——— */
 function initLantern() {
-  if (!env.finePointer || !canMove()) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const el = document.createElement('div');
   el.className = 'lantern';
   el.setAttribute('aria-hidden', 'true');
@@ -143,12 +144,18 @@ function initLantern() {
     raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.4 ? requestAnimationFrame(loop) : 0;
   };
   addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
+    if (e.pointerType !== 'mouse' || reduce.matches) return;
     tx = e.clientX; ty = e.clientY;
     el.classList.add('is-on');
     if (!raf) raf = requestAnimationFrame(loop);
   }, { passive: true });
-  document.documentElement.addEventListener('mouseleave', () => el.classList.remove('is-on'));
+  const rest = () => {
+    cancelAnimationFrame(raf);
+    raf = 0;
+    el.classList.remove('is-on');
+  };
+  document.documentElement.addEventListener('mouseleave', rest);
+  reduce.addEventListener('change', rest);
 }
 
 /* ——— Nút từ tính: nghiêng nhẹ về phía con trỏ ——— */
@@ -242,12 +249,14 @@ export function initAtelier() {
   // Tên ở hero luôn được tách chữ để màn mở đầu dựng từng từ
   splitWords($('#hero-name'));
   initHeader();
-  initSky();
   initFilmStrip();
   if (!canMove()) return;
   initReveal();
   initHeroParallaxFallback();
-  initLantern();
+  if (env.finePointer && !env.lowPower) {
+    initHeroDrift();
+    initLantern();
+  }
   initMagnetic();
   initMarquee();
 }

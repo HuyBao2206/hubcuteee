@@ -264,6 +264,10 @@ export function initAmbience(config) {
   const now = makeClock();
   const greeter = buildGreeter();
   const sky = canMove() ? createSky() : null;
+  const updateSky = (mo) => sky?.set(canMove() ? particles(mo) : {});
+  if (sky) {
+    matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => updateSky(readMoment(now())));
+  }
   let key = '';
 
   const metaTheme = $('meta[name="theme-color"]');
@@ -275,14 +279,14 @@ export function initAmbience(config) {
     html.dataset.season = mo.season;
     html.dataset.occasion = [...mo.occ].join(' ');
     html.toggleAttribute('data-weekend', mo.weekend);
-    metaTheme?.setAttribute('content', mo.theme === 'light' ? '#f4efe6' : '#0a1019');
+    metaTheme?.setAttribute('content', getComputedStyle(html).getPropertyValue('--page').trim());
     metaScheme?.setAttribute('content', mo.theme);
     renderStatus(mo, cfg);
     renderHat(mo.occ.has('xmas'));
     renderMoon(mo.occ.has('mid-autumn'));
     renderLayer('fx-fog', mo.occ.has('halloween'));
     renderLayer('fx-rays', mo.season === 'summer' && mo.theme === 'dark', 5);
-    sky?.set(particles(mo));
+    updateSky(mo);
   };
 
   const tick = (first = false) => {
