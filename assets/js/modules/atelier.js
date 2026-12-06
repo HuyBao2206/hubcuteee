@@ -99,13 +99,19 @@ function initHeader() {
   update();
 }
 
-/* Chỉ chuyển động dải sáng khi còn nhìn thấy tranh. */
-function initHeroDrift() {
+/* Nền chuyển động xuyên các chương; dải sáng trên tranh chỉ chạy trong khung nhìn. */
+function initSkyMotion() {
   const hero = $('.hero');
   if (!hero) return;
-  let inView = false;
-  const sync = () => hero.classList.toggle('has-drift', inView && !document.hidden);
-  onVisible(hero, (visible) => { inView = visible; sync(); }, { rootMargin: '0px' });
+  const { hardwareConcurrency: cores, deviceMemory: memory, connection } = navigator;
+  const limited = (cores > 0 && cores <= 2) || (memory > 0 && memory <= 2);
+  const sync = () => {
+    if (document.hidden || limited || connection?.saveData) delete html.dataset.skyMotion;
+    else html.dataset.skyMotion = env.lowPower ? 'gentle' : 'full';
+  };
+  sync();
+  onVisible(hero, (visible) => hero.classList.toggle('has-drift', visible), { rootMargin: '0px' });
+  connection?.addEventListener?.('change', sync);
   document.addEventListener('visibilitychange', sync);
 }
 
@@ -250,11 +256,11 @@ export function initAtelier() {
   splitWords($('#hero-name'));
   initHeader();
   initFilmStrip();
+  initSkyMotion();
   if (!canMove()) return;
   initReveal();
   initHeroParallaxFallback();
   if (env.finePointer && !env.lowPower) {
-    initHeroDrift();
     initLantern();
   }
   initMagnetic();

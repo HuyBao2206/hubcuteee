@@ -48,7 +48,7 @@ export function readMoment(d) {
   return {
     d, hr, min: d.getMinutes(), wd, phase, season, occ,
     weekend: wd === 0 || wd === 6,
-    theme: phase === 'morning' || phase === 'day' ? 'light' : 'dark',
+    isDaytime: phase === 'morning' || phase === 'day',
   };
 }
 
@@ -237,7 +237,6 @@ function renderLayer(cls, on, n = 3) {
 /* ——— Chọn hệ hạt cho khoảnh khắc ——— */
 function particles(mo) {
   const list = [];
-  const calm = mo.theme === 'light'; // ban ngày: tinh gọn, không xao nhãng
   if (mo.season === 'winter') list.push('snow');
   if (mo.season === 'tet') list.push('petals');
   if (mo.season === 'autumn') list.push('leaves');
@@ -247,7 +246,7 @@ function particles(mo) {
   if (mo.phase === 'night') list.push('shooting', 'sparkles');
   if (mo.occ.has('halloween')) list.push('bats');
   if (mo.occ.has('valentine')) list.push('hearts');
-  return { list, light: mo.theme === 'light', float: mo.weekend ? 1.6 : 1, density: calm ? 0.45 : 1 };
+  return { list, float: mo.weekend ? 1.6 : 1, density: mo.isDaytime ? 0.45 : 1 };
 }
 
 function greetings(mo, cfg) {
@@ -271,21 +270,18 @@ export function initAmbience(config) {
   let key = '';
 
   const metaTheme = $('meta[name="theme-color"]');
-  const metaScheme = $('meta[name="color-scheme"]');
 
   const apply = (mo) => {
     html.dataset.phase = mo.phase;
-    html.dataset.theme = mo.theme;
     html.dataset.season = mo.season;
     html.dataset.occasion = [...mo.occ].join(' ');
     html.toggleAttribute('data-weekend', mo.weekend);
     metaTheme?.setAttribute('content', getComputedStyle(html).getPropertyValue('--page').trim());
-    metaScheme?.setAttribute('content', mo.theme);
     renderStatus(mo, cfg);
     renderHat(mo.occ.has('xmas'));
     renderMoon(mo.occ.has('mid-autumn'));
     renderLayer('fx-fog', mo.occ.has('halloween'));
-    renderLayer('fx-rays', mo.season === 'summer' && mo.theme === 'dark', 5);
+    renderLayer('fx-rays', mo.season === 'summer' && !mo.isDaytime, 5);
     updateSky(mo);
   };
 
@@ -299,43 +295,10 @@ export function initAmbience(config) {
     // đổi khoảnh khắc khi đang xem → chuyển cảnh mềm bằng View Transitions
     if (changed && document.startViewTransition && canMove()) document.startViewTransition(() => apply(mo));
     else apply(mo);
-    if (first && mo.occ.has('fireworks') && canMove()) setTimeout(() => fireworks({ duration: 5000, light: mo.theme === 'light' }), 350);
+    if (first && mo.occ.has('fireworks') && canMove()) setTimeout(() => fireworks({ duration: 5000 }), 350);
   };
   tick(true);
   // canh đúng đầu phút để đồng hồ & giai đoạn đổi chính xác
   setTimeout(() => { tick(); setInterval(tick, 60000); }, (60 - new Date().getSeconds()) * 1000 + 50);
   setTimeout(() => greeter.open(), canMove() ? 2700 : 600);
-  initHeaderTone();
-}
-
-/* ——— Header đổi mực theo nền bên dưới (trang giấy sáng / dải đêm) ——— */
-function initHeaderTone() {
-  const header = $('#site-header');
-  const menuBtn = $('#menu-btn');
-  if (!header) return;
-  const DARK = '.hero, .oracle-sec, .library-sec';
-  let bands = [], ticking = false;
-  const measure = () => {
-    bands = [...document.querySelectorAll('main > section, footer')].map((el) => {
-      const r = el.getBoundingClientRect();
-      return { top: r.top + scrollY, bottom: r.bottom + scrollY, dark: el.matches(DARK) };
-    });
-  };
-  const update = () => {
-    ticking = false;
-    if (html.dataset.theme !== 'light') { header.classList.remove('is-on-light'); return; }
-    const y = scrollY + header.offsetHeight * 0.5;
-    const band = bands.find((b) => y >= b.top && y < b.bottom);
-    // menu di động mở (nền đêm phủ kín) → header luôn dùng mực sáng
-    const menuOpen = menuBtn?.getAttribute('aria-expanded') === 'true';
-    header.classList.toggle('is-on-light', !menuOpen && !!band && !band.dark);
-  };
-  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-  measure();
-  update();
-  addEventListener('scroll', req, { passive: true });
-  addEventListener('resize', () => { measure(); req(); }, { passive: true });
-  new ResizeObserver(() => { measure(); req(); }).observe(document.body);
-  new MutationObserver(req).observe(html, { attributes: true, attributeFilter: ['data-theme'] });
-  if (menuBtn) new MutationObserver(req).observe(menuBtn, { attributes: true, attributeFilter: ['aria-expanded'] });
 }

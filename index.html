@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,7 +7,7 @@
     /* Bầu trời sống: đặt giai đoạn trong ngày ngay từ đầu để không nháy màu (xem assets/js/modules/ambience.js) */
     try { var t = (new URLSearchParams(location.search).get('time') || '').match(/^(\d{1,2})/), h = t ? +t[1] % 24 : new Date().getHours(),
       p = h < 5 ? 'night' : h < 9 ? 'morning' : h < 17 ? 'day' : h < 19 ? 'dusk' : 'evening';
-      d.setAttribute('data-phase', p); d.setAttribute('data-theme', p === 'morning' || p === 'day' ? 'light' : 'dark'); } catch (e) {}
+      d.setAttribute('data-phase', p); } catch (e) {}
   })(document.documentElement, document.documentElement.classList);</script>
 
   <title>Bảo Huy (HUB) — Freelancer</title>
@@ -69,7 +69,7 @@
 </head>
 <body>
   <a class="skip-link" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
-  <div class="atmos" aria-hidden="true"></div>
+  <div class="atmos" aria-hidden="true"><div class="atmos__wash"></div></div>
 
   <!-- ============ NAV ============ -->
   <div class="scroll-progress" aria-hidden="true"><span></span></div>

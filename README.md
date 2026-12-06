@@ -130,8 +130,8 @@ Trang đọc giờ trên máy người xem và tự đổi không khí. Mọi c�
 
 | Khi nào | Giao diện | Câu chào |
 |---|---|---|
-| 05:00 – 08:59 | Trang giấy ngà, bình minh hồng đào trên hero | `greetings.morning` |
-| 09:00 – 16:59 | Trang giấy ngà "Ngà & Mực", gọn gàng, không hạt bay xao nhãng | `greetings.day` |
+| 05:00 – 08:59 | Nền chàm với ánh hồng đào | `greetings.morning` |
+| 09:00 – 16:59 | Nền xanh mực với ánh ngọc và ánh vàng nhẹ | `greetings.day` |
 | 17:00 – 18:59 | Giờ vàng cam – tím trên hero, bụi nắng bay lên | `greetings.dusk` |
 | 19:00 – 23:59 | Chế độ dịu mắt (chữ ấm, giảm ánh xanh), đom đóm & sao lấp lánh | `greetings.evening` (có nút đến Tín hiệu vũ trụ) |
 | 00:00 – 04:59 | Đêm sâu, sao dày hơn, thỉnh thoảng có sao băng | `greetings.night` |
@@ -167,7 +167,7 @@ index.html · 404.html · manifest.webmanifest · .nojekyll
 assets/
   css/        tokens.css (màu, font, motion) · base.css · components.css · journal.css · sections/*.css
               atelier.css ← lớp chỉ đạo nghệ thuật: bầu trời sao, ánh trăng, vàng lá, vũ đạo chuyển động
-              ambience.css ← bầu trời sống: giao diện sáng "Ngà & Mực", sắc màu theo giờ, lời chào, hiệu ứng lễ
+              ambience.css ← bầu trời sống: sắc nền chàm theo giờ, lời chào, hiệu ứng lễ
   js/
     config.js         ← NỘI DUNG Ở ĐÂY
     data/tarot.js     ← 78 lá tarot
@@ -188,7 +188,7 @@ supabase/schema.sql
 - **Không dùng Swiper:** carousel tự viết bằng CSS `scroll-snap`. Vuốt native mượt trên điện thoại, nhẹ hơn khoảng 150KB, vẫn cuộn được khi JS tắt. Đầy đủ tính năng brief yêu cầu: loop vô hạn (clone 2 bên), 2 nút ‹ › trên desktop, kéo chuột, phím mũi tên, trackpad ngang, autoplay 10 giây có vòng tiến độ quanh nút › và thanh progress, tự dừng khi hover/tương tác/tab ẩn/ngoài màn hình.
 - **Dữ liệu từ `config.js`:** HTML chỉ có khung, cộng một ít nội dung dự phòng (tên, quote, mạng xã hội) để người tắt JS vẫn đọc được.
 - Trang dùng cuộn gốc của trình duyệt. Màn mở đầu hero chạy bằng CSS thuần (lớp `.motion` gắn ngay trong `<head>`), tiêu đề các chương trồi lên theo từng từ khi vào màn hình, parallax hero/album dùng CSS scroll-driven animation (chạy trên compositor; trình duyệt chưa hỗ trợ thì dùng rAF trên desktop). Chỉ animate transform/opacity để giữ 60fps. Bật "giảm chuyển động" thì trang hiện đầy đủ và tĩnh.
-- **Bầu trời sống:** giai đoạn trong ngày được gắn ngay trong `<head>` nên không nháy màu khi tải. Mọi hạt (tuyết, hoa, lá, bong bóng, đom đóm, dơi, tim…) vẽ trên **một** canvas duy nhất bằng sprite dựng sẵn, tự dừng khi tab ẩn hoặc không còn hạt; điện thoại và máy yếu dùng ít hạt hơn. Hạt trôi ngược khi cuộn và né nhẹ con trỏ. Giao diện sáng giữ hero, Tín hiệu, Thư viện và các thẻ là "đảo đêm" bằng biến CSS, header tự đổi mực theo nền bên dưới. Khi đồng hồ qua mốc (vd 17:00) lúc đang xem, trang chuyển cảnh mềm bằng View Transitions.
+- **Bầu trời sống:** giai đoạn trong ngày được gắn ngay trong `<head>` nên không nháy màu khi tải. Mọi hạt (tuyết, hoa, lá, bong bóng, đom đóm, dơi, tim…) vẽ trên **một** canvas duy nhất bằng sprite dựng sẵn, tự dừng khi tab ẩn hoặc không còn hạt; điện thoại và máy yếu dùng ít hạt hơn. Hạt trôi ngược khi cuộn và né nhẹ con trỏ. Sáu chương cùng dùng một nền gradient chuyển động trên máy tính và điện thoại. Máy 3–4 lõi chỉ chạy một lớp nền chậm. Nền đứng yên khi tab bị ẩn, máy có tối đa 2 lõi hoặc 2 GB RAM, hoặc khi bật tiết kiệm dữ liệu hay giảm chuyển động. Khi đồng hồ qua mốc (vd 17:00) lúc đang xem, trang chuyển cảnh mềm bằng View Transitions.
 - **Tiếng Việt:** chuỗi được chuẩn hoá NFC trước khi tách chữ. Chữ Hán/Hàn chỉ tải đúng các ký tự cần dùng (tham số `&text=` của Google Fonts).
 - **Ký hiệu ♋** vẽ bằng SVG thay vì ký tự Unicode, vì nhiều máy hiển thị ký tự này thành emoji.
 - **Thẻ meta OG** viết sẵn trong HTML vì scraper của Facebook/Zalo không chạy JS. `canonical`, `og:url` và JSON-LD vẫn được đồng bộ lại từ `config.site.url` khi trang chạy.
