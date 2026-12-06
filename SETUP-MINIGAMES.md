@@ -20,7 +20,7 @@ npm run setup
 
 Trong trang Cloudflare vừa mở, chọn tài khoản và chấp thuận quyền Workers và D1 mà Wrangler yêu cầu. Nếu tài khoản chưa có subdomain Workers, vào **Workers & Pages → Overview** và đăng ký tên miền con workers.dev khi được nhắc. Với nhiều tài khoản, đặt biến môi trường CLOUDFLARE_ACCOUNT_ID bằng ID của tài khoản đích trước khi chạy setup.
 
-Lệnh setup tìm hoặc tạo đúng D1 theo tên, ghi ID vào cấu hình production riêng trên máy, áp migration, triển khai Worker, kiểm tra /health rồi điền URL vào assets/minigames/endpoint.js. Có thể chạy lại sau gián đoạn. Khóa mẫu toàn số 0 trong wrangler.jsonc chỉ dùng cho local. Repo không chứa token. Sau khi có URL, thực hiện phần “Xuất bản website” bên dưới.
+Lệnh setup tìm hoặc tạo đúng D1 theo tên, ghi ID vào cấu hình production riêng trên máy, áp migration, triển khai Worker, kiểm tra /health rồi điền URL vào assets/minigames/endpoint.js. Có thể chạy lại sau gián đoạn. wrangler.jsonc khai báo D1 đã cấp cho Tiêu Dao Các. Lệnh kiểm thử và chế độ --local dùng cơ sở dữ liệu mô phỏng. Repo không chứa token. Sau khi có URL, thực hiện phần “Xuất bản website” bên dưới.
 
 ## Thao tác tương đương trên Dashboard
 

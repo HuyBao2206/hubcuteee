@@ -1,2 +1,1 @@
-// setup.mjs fills this after the dedicated Worker passes its health check.
-export const apiOrigin = '';
+export const apiOrigin = 'https://hub-tieu-dao-cac.baohuy22062002.workers.dev';

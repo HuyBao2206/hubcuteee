@@ -1,0 +1,38 @@
+name: Verify minigames API
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'assets/minigames/endpoint.js'
+      - '.github/workflows/minigames-api.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify production health, schema and browser access
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { apiOrigin } from './assets/minigames/endpoint.js';
+          const origin = 'https://huybao2206.github.io';
+          const health = await fetch(apiOrigin + '/health', { headers: { origin } });
+          assert.equal(health.status, 200);
+          assert.equal((await health.json()).ok, true);
+          const preflight = await fetch(apiOrigin + '/profiles/enter', { method: 'OPTIONS', headers: {
+            origin, 'Access-Control-Request-Method': 'POST', 'Access-Control-Request-Headers': 'Content-Type'
+          } });
+          assert.equal(preflight.status, 204);
+          assert.equal(preflight.headers.get('access-control-allow-origin'), origin);
+          assert.match(preflight.headers.get('access-control-allow-methods'), /POST/i);
+          assert.match(preflight.headers.get('access-control-allow-headers'), /content-type/i);
+          const read = await fetch(apiOrigin + '/profiles/enter', { method: 'POST',
+            headers: { origin, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: 'probe' + crypto.randomUUID().replaceAll('-', '') }) });
+          assert.equal(read.headers.get('access-control-allow-origin'), origin);
+          assert.equal(read.status, 404);
+          assert.equal((await read.json()).error, 'missing');
+          JS
