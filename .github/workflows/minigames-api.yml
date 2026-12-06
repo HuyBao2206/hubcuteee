@@ -19,13 +19,19 @@ jobs:
           import assert from 'node:assert/strict';
           import { apiOrigin } from './assets/minigames/endpoint.js';
           const origin = 'https://huybao2206.github.io';
+          function check(ok, message) {
+            if (!ok) console.log('::error::' + message);
+            assert.ok(ok, message);
+          }
           const health = await fetch(apiOrigin + '/health', { headers: { origin } });
-          assert.equal(health.status, 200);
-          assert.equal((await health.json()).ok, true);
+          check(health.status === 200, 'GET /health HTTP ' + health.status + ' (' + health.headers.get('content-type') + ')');
+          const body = await health.text();
+          check(/^application\/json/i.test(health.headers.get('content-type') || ''), 'GET /health expected JSON, received ' + health.headers.get('content-type'));
+          check(JSON.parse(body).ok === true, 'GET /health missing ok=true');
           const preflight = await fetch(apiOrigin + '/profiles/enter', { method: 'OPTIONS', headers: {
             origin, 'Access-Control-Request-Method': 'POST', 'Access-Control-Request-Headers': 'Content-Type'
           } });
-          assert.equal(preflight.status, 204);
+          check(preflight.status === 204, 'OPTIONS /profiles/enter HTTP ' + preflight.status);
           assert.equal(preflight.headers.get('access-control-allow-origin'), origin);
           assert.match(preflight.headers.get('access-control-allow-methods'), /POST/i);
           assert.match(preflight.headers.get('access-control-allow-headers'), /content-type/i);
@@ -33,6 +39,6 @@ jobs:
             headers: { origin, 'Content-Type': 'application/json' },
             body: JSON.stringify({ name: 'probe' + crypto.randomUUID().replaceAll('-', '') }) });
           assert.equal(read.headers.get('access-control-allow-origin'), origin);
-          assert.equal(read.status, 404);
+          check(read.status === 404, 'POST /profiles/enter HTTP ' + read.status);
           assert.equal((await read.json()).error, 'missing');
           JS
